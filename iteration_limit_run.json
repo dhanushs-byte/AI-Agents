@@ -1,0 +1,62 @@
+{
+    "goal": "Retrieve March sales, calculate 12% of sales, search the knowledge base for leave policy, and calculate 5% of the original sales.",
+    "messages": [
+        {
+            "role": "system",
+            "content": "\nYou are a helpful business AI agent.\n\nUse available tools to complete the user's goal.\n\nRules:\n1. Use get_sales to retrieve monthly sales.\n2. Use calculate for arithmetic.\n3. Use search_kb for company information.\n4. Use draft_email only when requested.\n5. Never invent tool results.\n6. Use observations from previous tool calls.\n7. Return a clear Final Answer when finished.\n8. If a task cannot be completed, explain why.\n"
+        },
+        {
+            "role": "user",
+            "content": "Retrieve March sales, calculate 12% of sales, search the knowledge base for leave policy, and calculate 5% of the original sales."
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_i6MaKJAPE0ePfwlQCXQAHUYc",
+                    "function": {
+                        "arguments": "{\"month\": \"March\"}",
+                        "name": "get_sales"
+                    },
+                    "type": "function",
+                    "index": 0
+                },
+                {
+                    "id": "call_1MmbFpswy1459g52Y8Cmw8oy",
+                    "function": {
+                        "arguments": "{\"query\": \"leave policy\"}",
+                        "name": "search_kb"
+                    },
+                    "type": "function",
+                    "index": 1
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_i6MaKJAPE0ePfwlQCXQAHUYc",
+            "content": "{\"month\": \"March\", \"total_sales\": 482000}"
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_1MmbFpswy1459g52Y8Cmw8oy",
+            "content": "{\"query\": \"leave policy\", \"result\": \"Employees receive 12 casual leaves per year.\"}"
+        }
+    ],
+    "steps": [
+        {
+            "step": 1,
+            "tool": "get_sales",
+            "duration_seconds": 0.0006,
+            "tokens": 294
+        },
+        {
+            "step": 1,
+            "tool": "search_kb",
+            "duration_seconds": 0.0005,
+            "tokens": 0
+        }
+    ],
+    "tokens_used": 294,
+    "status": "iteration_limit"
+}

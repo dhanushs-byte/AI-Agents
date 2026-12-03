@@ -1,0 +1,78 @@
+{
+    "goal": "What were total sales in March, and what is 12% of that?",
+    "messages": [
+        {
+            "role": "system",
+            "content": "\nYou are a helpful business AI agent.\n\nUse available tools to complete the user's goal.\n\nRules:\n1. Use get_sales to retrieve monthly sales.\n2. Use calculate for arithmetic.\n3. Use search_kb for company information.\n4. Use draft_email only when requested.\n5. Never invent tool results.\n6. Use observations from previous tool calls.\n7. Return a clear Final Answer when finished.\n8. If a task cannot be completed, explain why.\n"
+        },
+        {
+            "role": "user",
+            "content": "What were total sales in March, and what is 12% of that?"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_SYgW6N4cdc1b8UI1wM6ogLiY",
+                    "function": {
+                        "arguments": "{\"month\":\"March\"}",
+                        "name": "get_sales"
+                    },
+                    "type": "function",
+                    "index": 0
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_SYgW6N4cdc1b8UI1wM6ogLiY",
+            "content": "{\"month\": \"March\", \"total_sales\": 482000}"
+        },
+        {
+            "role": "assistant",
+            "tool_calls": [
+                {
+                    "id": "call_iT4jfe5Zp0k7pjkQniJkRJsZ",
+                    "function": {
+                        "arguments": "{\"expression\":\"0.12 * 482000\"}",
+                        "name": "calculate"
+                    },
+                    "type": "function",
+                    "index": 0
+                }
+            ]
+        },
+        {
+            "role": "tool",
+            "tool_call_id": "call_iT4jfe5Zp0k7pjkQniJkRJsZ",
+            "content": "{\"expression\": \"0.12 * 482000\", \"result\": 57840.0}"
+        },
+        {
+            "content": "The total sales in March were $482,000. Twelve percent of that amount is $57,840. \n\nFinal Answer: Total sales in March: $482,000; 12% of that: $57,840.",
+            "role": "assistant"
+        }
+    ],
+    "steps": [
+        {
+            "step": 1,
+            "tool": "get_sales",
+            "duration_seconds": 0.0002,
+            "tokens": 249
+        },
+        {
+            "step": 2,
+            "tool": "calculate",
+            "duration_seconds": 0.0002,
+            "tokens": 290
+        },
+        {
+            "step": 3,
+            "tool": "Final Answer",
+            "duration_seconds": 1.4332,
+            "tokens": 366
+        }
+    ],
+    "tokens_used": 905,
+    "status": "completed",
+    "final_answer": "The total sales in March were $482,000. Twelve percent of that amount is $57,840. \n\nFinal Answer: Total sales in March: $482,000; 12% of that: $57,840."
+}
